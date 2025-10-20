@@ -11,7 +11,7 @@
     <!-- HEADER -->
     <header class="header">
         <div class="container">
-            <h1 class="logo">🪑 FurniHaven</h1>
+            <h1 class="logo">FurniHaven</h1>
             <nav class="navbar">
                 <a href="#home">Home</a>
                 <a href="#about">About</a>

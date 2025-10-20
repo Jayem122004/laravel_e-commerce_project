@@ -10,30 +10,28 @@
 
   <!-- HEADER NAV -->
   <header class="header">
-    <div class="container">
-      <div class="logo">Seller Dashboard</div>
-      <nav class="navbar">
-        <a href="#dashboard" class="active">Dashboard</a>
-        <a href="#products">Products</a>
-        <a href="#add">Add Product</a>
-        <a href="#orders">Orders</a>
-        <a href="#settings">Settings</a>
-      </nav>
-      <div class="auth-area">
-        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-          @csrf
-          <button type="submit" class="btn-logout">Logout</button>
-        </form>
-      </div>
+    <div class="logo">Seller Dashboard</div>
+    <nav class="navbar">
+      <a href="#dashboard" class="active">Dashboard</a>
+      <a href="#products">Products</a>
+      <a href="#add">Add Product</a>
+      <a href="#orders">Orders</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <div class="auth-area">
+      <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+        @csrf
+        <button type="submit" class="btn-logout">Logout</button>
+      </form>
     </div>
   </header>
 
-  <!-- CONTENT -->
+  <!-- MAIN CONTENT -->
   <main class="main-content">
 
     <!-- DASHBOARD SECTION -->
     <section id="dashboard" class="section">
-      <h1>Welcome, {{ Auth::user()->name ?? 'Seller' }} 👋</h1>
+      <h1>Welcome, {{ Auth::user()->name ?? 'Seller' }} </h1>
       <p>Manage your store and track your performance here.</p>
 
       <div class="dashboard-overview">
@@ -43,11 +41,11 @@
         </div>
         <div class="card">
           <h3>Orders Today</h3>
-          <p>8</p>
+          <p>{{ $totalOrders }}</p>
         </div>
         <div class="card">
           <h3>Earnings</h3>
-          <p>₱12,450</p>
+          <p>₱{{ number_format($totalEarnings, 2) }}</p>
         </div>
         <div class="card">
           <h3>Status</h3>
@@ -70,9 +68,11 @@
           <tr>
             <th>Image</th>
             <th>Product</th>
+            <th>Category</th>
             <th>Price</th>
             <th>Stock</th>
             <th>Description</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -89,9 +89,18 @@
               @endif
             </td>
             <td>{{ $product->name }}</td>
+            <td>{{ $product->category ? $product->category->name : 'Uncategorized' }}</td>
             <td>₱{{ number_format($product->price, 2) }}</td>
             <td>{{ $product->stock }}</td>
             <td>{{ $product->description }}</td>
+            <td>
+              <a href="{{ route('seller.edit', $product->id) }}" class="btn-edit">Edit</a>
+              <form action="{{ route('seller.destroy', $product->id) }}" method="POST" style="display:inline;">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn-delete" onclick="return confirm('Delete this product?')">Delete</button>
+              </form>
+            </td>
           </tr>
           @endforeach
         </tbody>
@@ -116,6 +125,14 @@
         <input type="number" name="stock" placeholder="Stock" required>
         <textarea name="description" placeholder="Description" rows="4"></textarea>
 
+        <!-- Category Dropdown -->
+        <select name="category_id" required>
+            <option value="">Select Category</option>
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}">{{ $category->name }}</option>
+            @endforeach
+        </select>
+
         <input type="file" name="image" id="imageInput" accept="image/*">
         <img id="preview" style="max-width:150px; margin-top:10px; display:none; border-radius:8px;">
 
@@ -126,11 +143,20 @@
     <!-- ORDERS SECTION -->
     <section id="orders" class="section">
       <h2>Orders</h2>
-      <p>You have 5 pending orders.</p>
-      <div class="card">
-        <h3>Order #1024</h3>
-        <p>Status: <span class="status-active">Shipped</span></p>
-      </div>
+
+      @if($orders->count() > 0)
+        @foreach($orders as $order)
+          <div class="card">
+              <h3>Order #{{ $order->id }}</h3>
+              <p>Product ID: {{ $order->product_id }}</p>
+              <p>Status: <span class="status-active">{{ $order->status }}</span></p>
+              <p>Total: ₱{{ number_format($order->total, 2) }}</p>
+              <p>Payment: {{ strtoupper($order->payment_method) }}</p>
+          </div>
+        @endforeach
+      @else
+        <p>No orders yet.</p>
+      @endif
     </section>
 
     <!-- SETTINGS SECTION -->

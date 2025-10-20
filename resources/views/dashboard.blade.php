@@ -11,18 +11,19 @@
     <!-- HEADER -->
     <header class="header">
         <div class="container">
-            <h1 class="logo">🪑 FurniHaven</h1>
+            <h1 class="logo"> FurniHaven</h1>
 
             <nav class="navbar">
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#products">Products</a>
                 <a href="#contact">Contact</a>
+                <a href="{{ route('cart.index') }}">Cart</a>
             </nav>
 
             <div class="auth-area">
                 @auth
-                    <a href="{{ route('profile.edit') }}" class="btn btn-profile" title="Edit Profile">Profile</a>
+                    <a href="{{ route('profile.edit') }}" class="btn btn-profile" title="Edit Profile">{{ Auth::user()->name }}</a>
 
                     <form method="POST" action="{{ route('logout') }}" class="inline-form" style="display:inline;">
                         @csrf
@@ -59,29 +60,36 @@
 
     <!-- PRODUCTS SECTION -->
     <section id="products" class="products">
-        <div class="container">
-            <h2>Available Products</h2>
+    <div class="container">
+        <h2>Available Products</h2>
 
-            <div class="product-grid">
-                @forelse ($products as $product)
-                    <div class="product-card">
-                        @if($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
-                        @else
-                            <img src="https://via.placeholder.com/300x200?text=No+Image" alt="No image">
-                        @endif
+        <div class="product-grid">
+            @forelse ($products as $product)
+                <div class="product-card">
+                    @if($product->image)
+                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                    @else
+                        <img src="https://via.placeholder.com/300x200?text=No+Image" alt="No image">
+                    @endif
 
-                        <h3>{{ $product->name }}</h3>
-                        <p>₱{{ number_format($product->price, 2) }}</p>
-                        <p style="font-size: 14px; color: #555;">{{ $product->description }}</p>
-                        <p style="font-size: 14px; color: #555;">Stocks {{ $product->stock }}</p>
+                    <h3>{{ $product->name }}</h3>
+                    <p>₱{{ number_format($product->price, 2) }}</p>
+                    <p style="font-size: 14px; color: #555;">{{ $product->description }}</p>
+                    <p style="font-size: 14px; color: #555;">Stocks: {{ $product->stock }}</p>
+
+                    <!-- ✅ Add to Cart & Buy Now Buttons -->
+                    <div class="product-buttons">
+                        <a href="{{ route('cart.add', $product->id) }}" class="btn btn-add-cart">Add to Cart</a>
+                        <a href="{{ route('checkout.index') }}" class="btn btn-buy-now">Buy Now</a>
                     </div>
-                @empty
-                    <p style="text-align:center; color:#777;">No products available yet. Please check back soon!</p>
-                @endforelse
-            </div>
+                </div>
+            @empty
+                <p style="text-align:center; color:#777;">No products available yet. Please check back soon!</p>
+            @endforelse
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- CONTACT SECTION -->
     <section id="contact" class="contact">

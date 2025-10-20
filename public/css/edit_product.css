@@ -1,0 +1,87 @@
+/* seller-edit.css */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f6fa;
+  color: #333;
+}
+
+/* EDIT FORM */
+.edit-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edit-form h2 {
+  font-size: 28px;
+  color: #2d3436;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+  width: 100%;
+  padding: 12px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus,
+.edit-form select:focus {
+  border-color: #0984e3;
+  outline: none;
+}
+
+.edit-form img {
+  max-width: 150px;
+  border-radius: 8px;
+  margin-top: 10px;
+  display: block;
+}
+
+.edit-form button {
+  background: #0984e3;
+  color: #fff;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.edit-form button:hover {
+  background: #005ecb;
+}
+
+/* ALERT */
+.alert {
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.alert.success {
+  background-color: #dff0d8;
+  color: #3c763d;
+}
