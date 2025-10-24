@@ -16,7 +16,6 @@ class SellerController extends Controller
          if (Auth::check()) {
         if (Auth::user()->role === "seller") {
             $products = Product::where('user_id', Auth::id())->get();
-            $categories = Category::all();
             $totalOrders = $this->totalOrders();
             $totalEarnings = $this->totalEarnings();
             $orders = Order::where('user_id', Auth::id())
@@ -24,7 +23,7 @@ class SellerController extends Controller
                     ->get();
 
             return view('seller.seller', compact(
-                'products', 'categories', 'totalOrders', 'totalEarnings', 'orders'
+                'products', 'totalOrders', 'totalEarnings', 'orders'
             ));
             } else {
                 $products = Product::all();

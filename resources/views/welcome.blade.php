@@ -1,91 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FurniHaven | Furniture Shop</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift Box</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rose-blush': '#E0BBE4',
+            'cream-white': '#FAF9F6',
+            'text-dark': '#4F4A45',
+            'soft-pink': '#F7E6EB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #E0BBE4;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+  </style>
 </head>
-<body>
+<body class="text-text-dark">
 
-    <!-- HEADER -->
-    <header class="header">
-        <div class="container">
-            <h1 class="logo">FurniHaven</h1>
-            <nav class="navbar">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#products">Products</a>
-                <a href="#contact">Contact</a>
-                
-                @if (Route::has('login'))
-                    @auth
-                        <a href="{{ url('/dashboard') }}" class="btn btn-dashboard">Dashboard</a>
-                    @else
-                        <a href="{{ route('login') }}" class="btn btn-login">Login</a>
-                        <a href="{{ route('register') }}" class="btn btn-register">Sign Up</a>
-                    @endauth
-                @endif
-            </nav>
-        </div>
-    </header>
+  <!-- HEADER -->
+  <header class="bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center px-6 py-4 max-w-7xl">
+      
+      <!-- Logo -->
+      <h1 class="text-3xl font-serif font-bold text-rose-blush tracking-wide">Gift Box</h1>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-        <div class="overlay">
-            <div class="hero-content">
-                <h2>Transform Your Space with Comfort & Style</h2>
-                <p>Discover modern furniture that fits your home perfectly.</p>
-                <a href="{{ route('register') }}" class="btn btn-primary">Shop Now</a>
-            </div>
-        </div>
-    </section>
+      <!-- Nav Links -->
+      <nav class="flex items-center space-x-4">
+        @if (Route::has('login'))
+          @auth
+            <a href="{{ url('/dashboard') }}" 
+              class="bg-rose-blush text-white px-5 py-2 rounded-lg font-semibold text-sm shadow-md hover:bg-rose-blush/80 transition duration-300">
+              Dashboard
+            </a>
+          @else
+            <a href="{{ route('login') }}" 
+              class="text-text-dark font-medium text-sm hover:text-rose-blush transition duration-300">
+              Login
+            </a>
+            <a href="{{ route('register') }}" 
+              class="bg-rose-blush text-white px-5 py-2 rounded-lg font-semibold text-sm shadow-md hover:bg-rose-blush/80 transition duration-300">
+              Sign Up
+            </a>
+          @endauth
+        @endif
+      </nav>
+    </div>
+  </header>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About FurniHaven</h2>
-            <p>At FurniHaven, we bring craftsmanship and creativity into every piece we design. From cozy sofas to elegant tables, our furniture blends modern aesthetics with durable materials to make your home more comfortable and stylish.</p>
-        </div>
-    </section>
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow flex items-center justify-center px-4 py-20">
+    <div class="max-w-3xl text-center bg-white/90 rounded-3xl shadow-2xl p-10 backdrop-blur-sm">
+      <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6 text-rose-blush">Unbox Happiness</h2>
+      <p class="text-lg md:text-xl text-text-dark mb-10 font-light">
+        Discover happiness, love, and memories — all inside a special box curated just for you.
+      </p>
+      <a href="{{ route('register') }}" 
+        class="inline-block bg-rose-blush text-white text-lg font-semibold px-10 py-4 rounded-full shadow-lg hover:shadow-2xl hover:scale-105 transition duration-500 transform">
+        Shop Now
+      </a>
+    </div>
+  </main>
 
-    <!-- PRODUCTS SECTION -->
-    <section id="products" class="products">
-        <div class="container">
-            <h2>Featured Furniture</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1616628188405-d069cde8d6ed?auto=format&fit=crop&w=800&q=80" alt="Sofa">
-                    <h3>Modern Sofa</h3>
-                    <p>$399</p>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Table">
-                    <h3>Wooden Dining Table</h3>
-                    <p>$549</p>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1598300053329-f9b8e6f05d22?auto=format&fit=crop&w=800&q=80" alt="Chair">
-                    <h3>Luxury Lounge Chair</h3>
-                    <p>$249</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Get in Touch</h2>
-            <p>We’d love to hear from you! Reach out for inquiries or visit our showroom.</p>
-            <a href="mailto:info@furhihaven.com" class="btn btn-primary">Contact Us</a>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>&copy; {{ date('Y') }} FurniHaven. All Rights Reserved.</p>
-    </footer>
+  <!-- FOOTER -->
+  <footer class="bg-text-dark py-6 text-center mt-auto">
+    <p class="text-sm text-soft-pink font-light">
+      &copy; {{ date('Y') }} Gift Box. All Rights Reserved.
+    </p>
+  </footer>
 
 </body>
 </html>

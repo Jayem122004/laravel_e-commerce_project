@@ -1,4 +1,7 @@
-<x-guest-layout>
+<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+
+
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -49,4 +52,4 @@
             </x-primary-button>
         </div>
     </form>
-</x-guest-layout>
+

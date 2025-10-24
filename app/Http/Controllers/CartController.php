@@ -36,15 +36,22 @@ class CartController extends Controller
     }
 
     // Update quantity
-    public function update(Request $request, $id)
-    {
-        $cart = session()->get('cart', []);
-        if (isset($cart[$id])) {
-            $cart[$id]['quantity'] = $request->quantity;
-            session()->put('cart', $cart);
-        }
-        return back()->with('success', 'Cart updated!');
+   public function update(Request $request, $id)
+{
+    $cart = session()->get('cart', []);
+
+    if (isset($cart[$id])) {
+        $cart[$id]['quantity'] = max(1, (int)$request->quantity);
+        session()->put('cart', $cart);
     }
+
+    if ($request->ajax()) {
+        return response()->json(['success' => true]);
+    }
+
+    return redirect()->back()->with('success', 'Cart updated successfully.');
+}
+
 
     // Remove item
     public function remove($id)

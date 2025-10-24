@@ -1,0 +1,143 @@
+/* ===== PROFESSIONAL LOGIN PAGE STYLE (BLACK + PURPLE THEME) ===== */
+
+body {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #111;
+}
+
+/* Login Form */
+form {
+    background: #fff;
+    width: 400px;
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Labels */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Input fields */
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    background: #f9fafc;
+    font-size: 15px;
+    color: #111;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: #8e44ad;
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.15);
+}
+
+/* Remember me checkbox */
+input[type="checkbox"] {
+    accent-color: #8e44ad;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Links */
+a {
+    color: #8e44ad;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Error messages */
+.text-red-600, .dark\:text-red-400 {
+    color: #e63946;
+    font-size: 13px;
+}
+
+/* Login button */
+button, .x-primary-button {
+    background: #8e44ad !important;
+    color: #fff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover, .x-primary-button:hover {
+    background: #732d91 !important;
+    transform: translateY(-2px);
+}
+
+/* Align footer buttons */
+.flex.items-center.justify-end.mt-4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+/* Placeholder styling */
+input::placeholder {
+    color: #666;
+    opacity: 0.8;
+}
+
+/* Dark Mode (optional) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #e6c8e7;
+;
+        color: #eee;
+    }
+
+    form {
+        background: #fff;
+    }
+
+    input {
+        background: #333;
+        border-color: #444;
+        color: #fff;
+    }
+
+    input:focus {
+        border-color: #bb86fc;
+        box-shadow: 0 0 0 3px rgba(187,134,252,0.25);
+    }
+
+    button, .x-primary-button {
+        background: #bb86fc !important;
+    }
+
+    button:hover, .x-primary-button:hover {
+        background: #a56ef5 !important;
+    }
+
+    a {
+        color: #bb86fc;
+    }
+}
